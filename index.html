@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cherry Strategic | Semiconductor Industry Analyst & Consultancy</title>
+    <meta name="description" content="Strategic market intelligence, technology due diligence, and geopolitical advisory for the global semiconductor ecosystem.">
+    
+    <!-- Tailwind CSS & Font Support -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cherry: {
+                            950: '#2D060B',
+                            900: '#4A0D17',
+                            800: '#58111A', // Primary Burgundy
+                            700: '#7A1224', // Cherry Red
+                            600: '#9B1D30',
+                            100: '#FCECEF',
+                            50: '#FFF5F6',
+                        },
+                        copper: {
+                            600: '#A06132',
+                            500: '#C68B59', // Accent Copper-Gold
+                            400: '#D9A476',
+                            100: '#F5E6DA',
+                        },
+                        vintage: {
+                            cream: '#FAF6F0', // Retro paper cream
+                            warm: '#F4ECE1',
+                            dark: '#1C1516',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        tech: ['Space Grotesk', 'sans-serif'],
+                        mono: ['Space Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .retro-grid {
+            background-image: 
+                radial-gradient(circle at 1px 1px, rgba(122, 18, 36, 0.08) 1px, transparent 0),
+                linear-gradient(to right, rgba(198, 139, 89, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(198, 139, 89, 0.04) 1px, transparent 1px);
+            background-size: 24px 24px, 48px 48px, 48px 48px;
+        }
+        .circuit-line {
+            background: linear-gradient(90deg, transparent, #C68B59 50%, transparent);
+            height: 1px;
+        }
+    </style>
+</head>
+<body class="bg-vintage-cream font-sans text-cherry-950 antialiased selection:bg-cherry-700 selection:text-white">
+
+    <!-- Top Notice Bar -->
+    <div class="bg-cherry-900 text-copper-100 py-2 px-4 text-center text-xs font-mono tracking-wider border-b border-copper-500/20">
+        <span class="inline-flex items-center gap-1.5">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            Q1 2027 BRIEFING: GLOBAL FAB CAPACITY & NODE TRANSITION REPORT RELEASED
+        </span>
+    </div>
+
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50 bg-vintage-cream/90 backdrop-blur-md border-b border-cherry-800/10">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <!-- Fallback inline SVG cherry chip logo (or replaces with logo.png) -->
+                <div class="h-11 w-11 bg-cherry-800 rounded-lg flex items-center justify-center border border-copper-500 p-1 shadow-sm">
+                    <svg viewBox="0 0 24 24" class="h-8 w-8 text-copper-500" fill="currentColor">
+                        <circle cx="7" cy="16" r="4" />
+                        <rect x="5.5" y="14.5" width="3" height="3" fill="#FAF6F0" rx="0.5" />
+                        <circle cx="17" cy="16" r="4" />
+                        <rect x="15.5" y="14.5" width="3" height="3" fill="#FAF6F0" rx="0.5" />
+                        <path d="M7 12 C8 7, 12 4, 14 3 M17 12 C16 7, 14 4, 14 3" stroke="#FAF6F0" stroke-width="1.5" stroke-linecap="round" fill="none" />
+                        <path d="M14 3 L18 4.5" stroke="#FAF6F0" stroke-width="1.5" stroke-linecap="round" fill="none" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="font-tech font-bold text-lg tracking-wider text-cherry-800 leading-none">CHERRY</div>
+                    <div class="font-mono text-[10px] tracking-[0.35em] text-copper-600 leading-tight">STRATEGIC</div>
+                </div>
+            </a>
+
+            <!-- Nav Links -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-cherry-900/80">
+                <a href="#expertise" class="hover:text-cherry-700 transition">Practice Areas</a>
+                <a href="#intel" class="hover:text-cherry-700 transition">Market Intelligence</a>
+                <a href="#research" class="hover:text-cherry-700 transition">Briefings</a>
+                <a href="#about" class="hover:text-cherry-700 transition">Our Methodology</a>
+                <a href="#contact" class="hover:text-cherry-700 transition">Contact</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-xs font-mono tracking-wider font-bold uppercase border border-cherry-800 text-cherry-800 hover:bg-cherry-800 hover:text-vintage-cream transition duration-200">
+                    Request Briefing
+                </a>
+                <button class="md:hidden text-cherry-800" id="mobile-menu-btn">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-16 pb-24 md:py-32 overflow-hidden retro-grid border-b border-cherry-800/10">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-vintage-cream/30 to-vintage-cream"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 bg-cherry-100 border border-cherry-700/20 text-cherry-800 rounded font-mono text-xs font-semibold">
+                        <i data-lucide="cpu" class="w-3.5 h-3.5 text-copper-600"></i>
+                        SEMICONDUCTOR ADVISORY & MARKET INTELLIGENCE
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-tech font-bold text-cherry-900 tracking-tight leading-[1.08]">
+                        The Future of Silicon. <br>
+                        <span class="text-cherry-700">Navigated Strategically.</span>
+                    </h1>
+                    
+                    <p class="text-lg text-cherry-900/70 max-w-xl leading-relaxed">
+                        Cherry Strategic provides independent research, node-level market intelligence, and supply chain due diligence for chipmakers, OEMs, governments, and institutional investors.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-3">
+                        <a href="#intel" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-cherry-800 text-vintage-cream font-mono text-xs uppercase tracking-wider font-bold border border-cherry-900 hover:bg-cherry-700 transition shadow-sm">
+                            Explore Intelligence Services
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#contact" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-cherry-800/30 hover:border-cherry-800 text-cherry-800 font-mono text-xs uppercase tracking-wider font-bold transition">
+                            Schedule Consultation
+                        </a>
+                    </div>
+
+                    <!-- Micro Metrics Strip -->
+                    <div class="grid grid-cols-3 gap-6 pt-10 border-t border-cherry-800/10 max-w-lg">
+                        <div>
+                            <div class="font-tech text-2xl font-bold text-cherry-800">40+</div>
+                            <div class="font-mono text-[10px] text-cherry-800/60 uppercase tracking-wider mt-1">Global Fabs Tracked</div>
+                        </div>
+                        <div>
+                            <div class="font-tech text-2xl font-bold text-cherry-800">&lt;2nm</div>
+                            <div class="font-mono text-[10px] text-cherry-800/60 uppercase tracking-wider mt-1">Leading-Node Coverage</div>
+                        </div>
+                        <div>
+                            <div class="font-tech text-2xl font-bold text-cherry-800">$180B+</div>
+                            <div class="font-mono text-[10px] text-cherry-800/60 uppercase tracking-wider mt-1">CapEx Modeled</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Graphic (Interactive Silicon Wafer Emblem Card) -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md bg-vintage-cream border-2 border-cherry-800 p-6 shadow-[8px_8px_0px_0px_#58111A]">
+                        <div class="absolute top-3 left-3 text-[9px] font-mono text-copper-600">CHERRY STRATEGIC // SYSTEM_DIAGNOSTIC</div>
+                        <div class="absolute top-3 right-3 h-2 w-2 rounded-full bg-cherry-700 animate-ping"></div>
+                        
+                        <div class="border border-cherry-800/20 bg-vintage-warm/50 rounded p-6 my-4 flex flex-col items-center">
+                            <!-- Wafer Graphic -->
+                            <div class="w-64 h-64 rounded-full border-2 border-copper-500/40 relative flex items-center justify-center bg-cherry-950/5 overflow-hidden">
+                                <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(198,139,89,0.1)_0%,transparent_70%)]"></div>
+                                <!-- Circuit Grid Background -->
+                                <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(#C68B59 1px, transparent 1px), linear-gradient(90deg, #C68B59 1px, transparent 1px); background-size: 20px 20px;"></div>
+                                
+                                <!-- Central Silicon Die Cherries -->
+                                <div class="relative z-10 flex flex-col items-center">
+                                    <div class="w-24 h-24 text-cherry-800 flex items-center justify-center">
+                                        <svg viewBox="0 0 100 100" class="w-full h-full text-cherry-800">
+                                            <path d="M35,65 C40,40 55,25 60,15" stroke="#C68B59" stroke-width="3" fill="none" />
+                                            <path d="M65,65 C62,40 58,25 60,15" stroke="#C68B59" stroke-width="3" fill="none" />
+                                            <rect x="15" y="55" width="28" height="28" rx="4" fill="#58111A" stroke="#C68B59" stroke-width="2" />
+                                            <rect x="22" y="62" width="14" height="14" rx="2" fill="#7A1224" stroke="#C68B59" stroke-width="1.5" />
+                                            <rect x="57" y="55" width="28" height="28" rx="4" fill="#58111A" stroke="#C68B59" stroke-width="2" />
+                                            <rect x="64" y="62" width="14" height="14" rx="2" fill="#7A1224" stroke="#C68B59" stroke-width="1.5" />
+                                            <line x1="29" y1="55" x2="29" y2="45" stroke="#C68B59" stroke-width="1.5" />
+                                            <line x1="71" y1="55" x2="71" y2="45" stroke="#C68B59" stroke-width="1.5" />
+                                            <path d="M60,15 L78,25" stroke="#C68B59" stroke-width="2.5" stroke-linecap="round" />
+                                        </svg>
+                                    </div>
+                                    <span class="font-mono text-[10px] tracking-widest text-cherry-900 mt-2">MODEL CS-2027</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 font-mono text-xs text-cherry-900/80">
+                            <div class="flex justify-between border-b border-cherry-800/10 pb-1">
+                                <span>Global Foundry Supply</span>
+                                <span class="text-emerald-700 font-bold">Stable [92.4%]</span>
+                            </div>
+                            <div class="flex justify-between border-b border-cherry-800/10 pb-1">
+                                <span>Leading-Edge Node CapEx</span>
+                                <span class="text-cherry-700 font-bold">+14.2% YoY</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Strategic Policy Index</span>
+                                <span class="text-copper-600 font-bold">High Alert</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Practice Areas / Expertise -->
+    <section id="expertise" class="py-24 bg-vintage-warm/30 border-b border-cherry-800/10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+                <div class="font-mono text-xs uppercase tracking-widest text-copper-600 font-bold">What We Do</div>
+                <h2 class="text-3xl sm:text-4xl font-tech font-bold text-cherry-900">Expertise Across the Silicon Value Chain</h2>
+                <div class="h-0.5 w-16 bg-copper-500 mx-auto"></div>
+                <p class="text-cherry-900/70">Rigorous, unbiased advisory serving global tech corporations, institutional investors, and defense/policy stakeholders.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Practice 1 -->
+                <div class="bg-vintage-cream border border-cherry-800/15 p-6 hover:border-cherry-700 transition group hover:shadow-[4px_4px_0px_0px_#7A1224]">
+                    <div class="w-10 h-10 bg-cherry-100 text-cherry-800 rounded flex items-center justify-center mb-6">
+                        <i data-lucide="bar-chart-2" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-tech text-lg font-bold text-cherry-900 mb-2 group-hover:text-cherry-700">Market & Node Intelligence</h3>
+                    <p class="text-sm text-cherry-900/70 leading-relaxed mb-4">
+                        Granular forecasting of wafer demand, foundry capacity, lithography allocations (EUV/High-NA), and advanced packaging roadmaps.
+                    </p>
+                </div>
+
+                <!-- Practice 2 -->
+                <div class="bg-vintage-cream border border-cherry-800/15 p-6 hover:border-cherry-700 transition group hover:shadow-[4px_4px_0px_0px_#7A1224]">
+                    <div class="w-10 h-10 bg-cherry-100 text-cherry-800 rounded flex items-center justify-center mb-6">
+                        <i data-lucide="globe" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-tech text-lg font-bold text-cherry-900 mb-2 group-hover:text-cherry-700">Geopolitical & Supply Chain</h3>
+                    <p class="text-sm text-cherry-900/70 leading-relaxed mb-4">
+                        Strategic evaluation of export controls, CHIPS Act incentives, supply chain resilience, and geographic fab diversification risks.
+                    </p>
+                </div>
+
+                <!-- Practice 3 -->
+                <div class="bg-vintage-cream border border-cherry-800/15 p-6 hover:border-cherry-700 transition group hover:shadow-[4px_4px_0px_0px_#7A1224]">
+                    <div class="w-10 h-10 bg-cherry-100 text-cherry-800 rounded flex items-center justify-center mb-6">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-tech text-lg font-bold text-cherry-900 mb-2 group-hover:text-cherry-700">Technology Due Diligence</h3>
+                    <p class="text-sm text-cherry-900/70 leading-relaxed mb-4">
+                        Deep-dive technical assessment of semiconductor IP, design architectures, foundry node migrations, and M&A evaluations.
+                    </p>
+                </div>
+
+                <!-- Practice 4 -->
+                <div class="bg-vintage-cream border border-cherry-800/15 p-6 hover:border-cherry-700 transition group hover:shadow-[4px_4px_0px_0px_#7A1224]">
+                    <div class="w-10 h-10 bg-cherry-100 text-cherry-800 rounded flex items-center justify-center mb-6">
+                        <i data-lucide="file-text" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-tech text-lg font-bold text-cherry-900 mb-2 group-hover:text-cherry-700">Executive Briefings</h3>
+                    <p class="text-sm text-cherry-900/70 leading-relaxed mb-4">
+                        Tailored briefings for Board and C-suite leadership translating micro-level semiconductor dynamics into macro investment decisions.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Intelligence / Live Analysis Section -->
+    <section id="intel" class="py-24 bg-cherry-950 text-vintage-cream relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5" style="background-image: radial-gradient(circle at 1px 1px, #C68B59 1px, transparent 0); background-size: 20px 20px;"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="font-mono text-xs uppercase tracking-widest text-copper-400 font-bold">Intelligence Platform</div>
+                    <h2 class="text-3xl sm:text-4xl font-tech font-bold text-white leading-tight">Data-Driven Silicon Forecasts</h2>
+                    <p class="text-copper-100/70 leading-relaxed">
+                        We tracking wafer starts, node-by-node utilization rates, CapEx roadmaps, and advanced packaging yield trends to cut through hype.
+                    </p>
+                    
+                    <ul class="space-y-3.5 font-mono text-sm text-copper-100/90">
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check" class="w-4 h-4 text-copper-400 mt-0.5"></i>
+                            <span>Node-Level Capacity Utilization models (3nm down to sub-1.4nm)</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check" class="w-4 h-4 text-copper-400 mt-0.5"></i>
+                            <span>Comprehensive Advanced Packaging Tracking (CoWoS, 2.5D/3D)</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check" class="w-4 h-4 text-copper-400 mt-0.5"></i>
+                            <span>Geopolitical Fab Resiliency & Redundancy Scorecards</span>
+                        </li>
+                    </ul>
+
+                    <div class="pt-4">
+                        <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 bg-copper-500 hover:bg-copper-400 text-cherry-950 font-mono text-xs font-bold uppercase tracking-wider transition">
+                            Request Advisory Sample
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Live Chart Visualization Widget -->
+                <div class="lg:col-span-7">
+                    <div class="bg-cherry-900 border border-copper-500/30 p-6 rounded shadow-xl font-mono text-xs">
+                        <div class="flex items-center justify-between border-b border-copper-500/20 pb-4 mb-4">
+                            <div class="flex items-center gap-2">
+                                <span class="h-2 w-2 rounded-full bg-cherry-600 animate-pulse"></span>
+                                <span class="font-bold text-copper-400">CHERRY INDEX // FOUNDRY CAPACITY BY NODE (2024 - 2028E)</span>
+                            </div>
+                            <span class="text-copper-400/60">[UNITS: MSI/MONTH]</span>
+                        </div>
+                        
+                        <!-- Simple Interactive Styled Chart Bar Representation -->
+                        <div class="space-y-4 pt-2">
+                            <div>
+                                <div class="flex justify-between text-copper-100/70 mb-1">
+                                    <span>Leading Node (≤3nm)</span>
+                                    <span class="text-copper-400 font-bold">185 MSI/mo (+28.4%)</span>
+                                </div>
+                                <div class="w-full bg-cherry-950 h-3 rounded overflow-hidden border border-copper-500/20">
+                                    <div class="bg-gradient-to-r from-cherry-700 to-copper-500 h-full rounded" style="width: 82%;"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-copper-100/70 mb-1">
+                                    <span>Advanced Node (5nm - 7nm)</span>
+                                    <span class="text-copper-400 font-bold">340 MSI/mo (+12.1%)</span>
+                                </div>
+                                <div class="w-full bg-cherry-950 h-3 rounded overflow-hidden border border-copper-500/20">
+                                    <div class="bg-gradient-to-r from-cherry-700 to-copper-500 h-full rounded" style="width: 68%;"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-copper-100/70 mb-1">
+                                    <span>Mature Node (14nm - 28nm)</span>
+                                    <span class="text-copper-400 font-bold">620 MSI/mo (+4.5%)</span>
+                                </div>
+                                <div class="w-full bg-cherry-950 h-3 rounded overflow-hidden border border-copper-500/20">
+                                    <div class="bg-gradient-to-r from-cherry-700 to-copper-500 h-full rounded" style="width: 52%;"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-copper-100/70 mb-1">
+                                    <span>Legacy / Power Node (&gt;28nm)</span>
+                                    <span class="text-copper-400 font-bold">890 MSI/mo (-1.2%)</span>
+                                </div>
+                                <div class="w-full bg-cherry-950 h-3 rounded overflow-hidden border border-copper-500/20">
+                                    <div class="bg-gradient-to-r from-cherry-700 to-copper-500 h-full rounded" style="width: 44%;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-copper-500/20 flex flex-wrap gap-4 text-[10px] text-copper-100/60 justify-between">
+                            <span>Source: Cherry Strategic Node Analytics (Dec 2026 update)</span>
+                            <span class="underline hover:text-copper-400 cursor-pointer">Download Data Sheet</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Briefings Section -->
+    <section id="research" class="py-24 bg-vintage-cream border-b border-cherry-800/10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div class="space-y-3">
+                    <div class="font-mono text-xs uppercase tracking-widest text-copper-600 font-bold">Strategic Briefings</div>
+                    <h2 class="text-3xl font-tech font-bold text-cherry-900">Recent Research & Industry Insights</h2>
+                </div>
+                <a href="#contact" class="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-cherry-800 hover:text-cherry-600 transition">
+                    Subscribe to Strategic Briefings
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </a>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Report 1 -->
+                <article class="bg-vintage-cream border border-cherry-800/15 p-6 flex flex-col justify-between hover:shadow-lg transition">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between font-mono text-[10px] text-cherry-800/60">
+                            <span>Q4 2026 REPORT</span>
+                            <span>14 MIN READ</span>
+                        </div>
+                        <h3 class="font-tech text-lg font-bold text-cherry-900 leading-snug">
+                            High-NA EUV Insertion Roadmaps and Economic Realities
+                        </h3>
+                        <p class="text-sm text-cherry-900/70 leading-relaxed line-clamp-3">
+                            An objective assessment of leading-edge lithography cost-per-wafer economics, node density gains, and factory integration friction points.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-cherry-800/10 flex items-center justify-between">
+                        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 bg-cherry-100 text-[10px] font-mono text-cherry-800 rounded">Lithography</span>
+                        <a href="#contact" class="text-xs font-mono font-bold text-cherry-800 hover:underline">Read Executive Summary →</a>
+                    </div>
+                </article>
+
+                <!-- Report 2 -->
+                <article class="bg-vintage-cream border border-cherry-800/15 p-6 flex flex-col justify-between hover:shadow-lg transition">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between font-mono text-[10px] text-cherry-800/60">
+                            <span>POLICY BRIEF</span>
+                            <span>18 MIN READ</span>
+                        </div>
+                        <h3 class="font-tech text-lg font-bold text-cherry-900 leading-snug">
+                            The Geopolitical Bifurcation of Advanced Packaging
+                        </h3>
+                        <p class="text-sm text-cherry-900/70 leading-relaxed line-clamp-3">
+                            Mapping regional capacity buildouts for CoWoS and 3D chiplet integration across APAC, North America, and Western Europe.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-cherry-800/10 flex items-center justify-between">
+                        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 bg-cherry-100 text-[10px] font-mono text-cherry-800 rounded">Supply Chain</span>
+                        <a href="#contact" class="text-xs font-mono font-bold text-cherry-800 hover:underline">Read Executive Summary →</a>
+                    </div>
+                </article>
+
+                <!-- Report 3 -->
+                <article class="bg-vintage-cream border border-cherry-800/15 p-6 flex flex-col justify-between hover:shadow-lg transition">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between font-mono text-[10px] text-cherry-800/60">
+                            <span>MARKET ANALYSIS</span>
+                            <span>12 MIN READ</span>
+                        </div>
+                        <h3 class="font-tech text-lg font-bold text-cherry-900 leading-snug">
+                            Sub-2nm Foundry Economics: Capex vs Yield Viability
+                        </h3>
+                        <p class="text-sm text-cherry-900/70 leading-relaxed line-clamp-3">
+                            Evaluating GAA transistor migration timelines, pilot yield baselines, and investment viability across primary foundry ecosystems.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-cherry-800/10 flex items-center justify-between">
+                        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 bg-cherry-100 text-[10px] font-mono text-cherry-800 rounded">Technology Nodes</span>
+                        <a href="#contact" class="text-xs font-mono font-bold text-cherry-800 hover:underline">Read Executive Summary →</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Methodology / Values -->
+    <section id="about" class="py-24 bg-vintage-warm/40 border-b border-cherry-800/10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="font-mono text-xs uppercase tracking-widest text-copper-600 font-bold">Our Philosophy</div>
+                    <h2 class="text-3xl sm:text-4xl font-tech font-bold text-cherry-900">Decades of Domain Depth. No Industry Hype.</h2>
+                    <p class="text-cherry-900/70 leading-relaxed">
+                        The semiconductor industry is uniquely capital-intensive, geopolitically critical, and technically unforgiving. Generalist research firms miss the physics; narrow analysts miss the macro strategy. 
+                    </p>
+                    <p class="text-cherry-900/70 leading-relaxed">
+                        At Cherry Strategic, we bridge high-level corporate foresight with atomic-level understanding of fab operations, chemical supply chains, lithography constraints, and equipment availability.
+                    </p>
+                    
+                    <div class="grid sm:grid-cols-2 gap-4 pt-4">
+                        <div class="p-4 bg-vintage-cream border border-cherry-800/10 rounded">
+                            <h4 class="font-tech font-bold text-cherry-900 mb-1">Independent Advisory</h4>
+                            <p class="text-xs text-cherry-900/60">No broker conflicts, no technology vendor bias. Wholly research-driven.</p>
+                        </div>
+                        <div class="p-4 bg-vintage-cream border border-cherry-800/10 rounded">
+                            <h4 class="font-tech font-bold text-cherry-900 mb-1">Node-Level Physics</h4>
+                            <p class="text-xs text-cherry-900/60">We model actual wafer physics, packaging constraints, and CapEx.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative bg-cherry-900 text-vintage-cream p-8 border border-copper-500/30 rounded shadow-xl">
+                    <div class="font-mono text-[10px] text-copper-400 uppercase tracking-widest mb-6">CHERRY STRATEGIC ADVISORY PRINCIPLES</div>
+                    
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <span class="font-mono text-copper-400 font-bold text-lg">01 //</span>
+                            <div>
+                                <h4 class="font-tech font-bold text-white text-base">Uncompromising Integrity</h4>
+                                <p class="text-xs text-copper-100/60 mt-1">Independent, objective, empirical projections backed by verifiable node metrics.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <span class="font-mono text-copper-400 font-bold text-lg">02 //</span>
+                            <div>
+                                <h4 class="font-tech font-bold text-white text-base">Global Ecosystem Mapping</h4>
+                                <p class="text-xs text-copper-100/60 mt-1">Granular monitoring from raw wafer silicon and photolithography to packaging and system integration.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <span class="font-mono text-copper-400 font-bold text-lg">03 //</span>
+                            <div>
+                                <h4 class="font-tech font-bold text-white text-base">Actionable Intelligence</h4>
+                                <p class="text-xs text-copper-100/60 mt-1">We translate complex microelectronics dynamics into clear strategic decisions for Board and C-level leaders.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consultation / Contact Form -->
+    <section id="contact" class="py-24 bg-vintage-cream relative retro-grid">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="bg-vintage-cream border-2 border-cherry-800 p-8 md:p-12 shadow-[8px_8px_0px_0px_#58111A]">
+                <div class="text-center max-w-xl mx-auto mb-8 space-y-3">
+                    <div class="font-mono text-xs uppercase tracking-widest text-copper-600 font-bold">Engage Cherry Strategic</div>
+                    <h2 class="text-3xl font-tech font-bold text-cherry-900">Request a Consultation</h2>
+                    <p class="text-sm text-cherry-900/70">
+                        Schedule a briefing or inquire about our research packages and custom consulting services.
+                    </p>
+                </div>
+
+                <form class="space-y-5" onsubmit="event.preventDefault(); alert('Inquiry submitted. The Cherry Strategic team will contact you shortly.');">
+                    <div class="grid sm:grid-cols-2 gap-5">
+                        <div class="space-y-1">
+                            <label class="block font-mono text-[10px] uppercase text-cherry-800 font-bold">Full Name</label>
+                            <input type="text" required class="w-full bg-vintage-warm/50 border border-cherry-800/30 focus:border-cherry-800 focus:outline-none p-3 text-sm font-sans" placeholder="Sarah Lin">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="block font-mono text-[10px] uppercase text-cherry-800 font-bold">Work Email</label>
+                            <input type="email" required class="w-full bg-vintage-warm/50 border border-cherry-800/30 focus:border-cherry-800 focus:outline-none p-3 text-sm font-sans" placeholder="slin@semicorp.com">
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-5">
+                        <div class="space-y-1">
+                            <label class="block font-mono text-[10px] uppercase text-cherry-800 font-bold">Organization</label>
+                            <input type="text" required class="w-full bg-vintage-warm/50 border border-cherry-800/30 focus:border-cherry-800 focus:outline-none p-3 text-sm font-sans" placeholder="Global Silicon Partners">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="block font-mono text-[10px] uppercase text-cherry-800 font-bold">Primary Area of Interest</label>
+                            <select class="w-full bg-vintage-warm/50 border border-cherry-800/30 focus:border-cherry-800 focus:outline-none p-3 text-sm font-sans">
+                                <option>Market Intelligence & Node Forecasting</option>
+                                <option>Supply Chain & Geopolitical Advisory</option>
+                                <option>Technology Due Diligence / M&A</option>
+                                <option>Executive & Board Briefings</option>
+                                <option>Custom Advisory Engagement</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="block font-mono text-[10px] uppercase text-cherry-800 font-bold">How can we assist your strategic objectives?</label>
+                        <textarea rows="4" required class="w-full bg-vintage-warm/50 border border-cherry-800/30 focus:border-cherry-800 focus:outline-none p-3 text-sm font-sans" placeholder="Briefly describe your firm's research or advisory needs..."></textarea>
+                    </div>
+
+                    <div class="pt-2 text-center">
+                        <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-cherry-800 hover:bg-cherry-700 text-vintage-cream font-mono text-xs uppercase tracking-wider font-bold transition shadow-sm">
+                            Submit Consultation Request
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-cherry-950 text-copper-100/70 border-t border-copper-500/20 py-16">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-8 mb-12">
+            <div class="space-y-4">
+                <div class="flex items-center gap-2">
+                    <div class="h-8 w-8 bg-cherry-800 rounded flex items-center justify-center border border-copper-500 p-0.5">
+                        <svg viewBox="0 0 24 24" class="h-6 w-6 text-copper-500" fill="currentColor">
+                            <circle cx="7" cy="16" r="4" />
+                            <circle cx="17" cy="16" r="4" />
+                            <path d="M7 12 C8 7, 12 4, 14 3 M17 12 C16 7, 14 4, 14 3" stroke="#FAF6F0" stroke-width="1.5" stroke-linecap="round" fill="none" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="font-tech font-bold text-base tracking-wider text-white leading-none">CHERRY</div>
+                        <div class="font-mono text-[9px] tracking-widest text-copper-500">STRATEGIC</div>
+                    </div>
+                </div>
+                <p class="text-xs leading-relaxed max-w-xs">
+                    Independent semiconductor industry analyst and advisory firm bridging microelectronics engineering with global market foresight.
+                </p>
+            </div>
+
+            <div>
+                <h5 class="font-mono text-xs uppercase tracking-wider text-white font-bold mb-4">Practice Areas</h5>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="#expertise" class="hover:text-copper-400 transition">Market & Node Intelligence</a></li>
+                    <li><a href="#expertise" class="hover:text-copper-400 transition">Supply Chain & Geopolitical</a></li>
+                    <li><a href="#expertise" class="hover:text-copper-400 transition">Technology Due Diligence</a></li>
+                    <li><a href="#expertise" class="hover:text-copper-400 transition">Executive Briefings</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h5 class="font-mono text-xs uppercase tracking-wider text-white font-bold mb-4">Research</h5>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="#research" class="hover:text-copper-400 transition">Quarterly Fab Outlook</a></li>
+                    <li><a href="#research" class="hover:text-copper-400 transition">Lithography Roadmaps</a></li>
+                    <li><a href="#research" class="hover:text-copper-400 transition">Advanced Packaging Tracker</a></li>
+                    <li><a href="#research" class="hover:text-copper-400 transition">Policy & Export Briefings</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h5 class="font-mono text-xs uppercase tracking-wider text-white font-bold mb-4">Contact & Location</h5>
+                <p class="text-xs leading-relaxed">
+                    Cherry Strategic Research<br>
+                    Silicon Valley // Washington D.C.<br>
+                    <span class="block mt-2 font-mono text-copper-400">briefings@cherrystrategic.com</span>
+                </p>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 pt-8 border-t border-copper-500/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono">
+            <div>
+                &copy; 2026 Cherry Strategic. All rights reserved.
+            </div>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition">Terms of Service</a>
+                <a href="#" class="hover:text-white transition">GitHub Pages</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lucide Icon Initialization -->
+    <script>
+        lucide.createIcons();
+
+        // Mobile Menu Toggler
+        const btn = document.getElementById('mobile-menu-btn');
+        btn.addEventListener('click', () => {
+            alert('Navigation menu placeholder. Add links to section anchors.');
+        });
+    </script>
+</body>
+</html>
